@@ -5,6 +5,8 @@ from transformers import AutoModelForCausalLM, AutoTokenizer
 
 from config import DEVICE, DTYPE, HF_TOKEN
 
+_TOKEN = HF_TOKEN if HF_TOKEN else None
+
 
 def load_model_and_tokenizer(
     model_name,
@@ -29,13 +31,13 @@ def load_model_and_tokenizer(
     dtype = dtype or DTYPE
 
     tokenizer = AutoTokenizer.from_pretrained(
-        model_name, token=HF_TOKEN, trust_remote_code=trust_remote_code
+        model_name, token=_TOKEN, trust_remote_code=trust_remote_code
     )
     if tokenizer.pad_token is None:
         tokenizer.pad_token = tokenizer.eos_token
 
     kwargs = {
-        "token": HF_TOKEN,
+        "token": _TOKEN,
         "trust_remote_code": trust_remote_code,
         "device_map": "auto" if device == "cuda" else None,
     }
